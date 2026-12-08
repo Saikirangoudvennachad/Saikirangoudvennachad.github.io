@@ -3,163 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <title>Saikiran Goud Vennachad — Software &amp; Backend Engineer</title>
-  <meta name="description" content="Software & Backend Engineer specializing in Python, FastAPI, PostgreSQL/PostGIS, spatial data pipelines, and applied computer vision workflows." />
+  <meta name="description" content="Software & backend engineer building Python/FastAPI services, PostgreSQL/PostGIS spatial pipelines, and applied computer-vision workflows for property measurement." />
+  <meta name="theme-color" content="#0F1114" />
+  <link rel="canonical" href="https://saikirangoudvennachad.github.io/" />
 
-  <!-- Tailwind CSS (CDN for zero-build static hosting on GitHub Pages / Firebase) -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-  <!-- Editorial & Technical Typography -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://saikirangoudvennachad.github.io/" />
+  <meta property="og:title" content="Saikiran Goud Vennachad — Software & Backend Engineer" />
+  <meta property="og:description" content="Python/FastAPI services, PostgreSQL/PostGIS spatial pipelines, and applied computer vision for property measurement." />
+  <meta property="og:image" content="https://saikirangoudvennachad.github.io/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Saikiran Goud Vennachad — Software & Backend Engineer" />
+  <meta property="profile:first_name" content="Saikiran" />
+  <meta property="profile:last_name" content="Vennachad" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Saikiran Goud Vennachad",
+    "url": "https://saikirangoudvennachad.github.io/",
+    "jobTitle": "Software & Backend Engineer",
+    "address": { "@type": "PostalAddress", "addressLocality": "West Haven", "addressRegion": "CT", "addressCountry": "US" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Adelphi University" },
+    "knowsAbout": ["Python", "FastAPI", "PostgreSQL", "PostGIS", "Computer Vision", "Geospatial Data"],
+    "sameAs": [
+      "https://github.com/Saikirangoudvennachad",
+      "https://www.linkedin.com/in/saikiran-vennachad-768767219"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Instrument Serif', 'Georgia', 'serif'],
-            mono: ['IBM Plex Mono', 'monospace'],
-          },
-          colors: {
-            canvas: '#0F1114',
-            surface: '#16191E',
-            elevated: '#1E2229',
-            hairline: '#2A303A',
-            ivory: '#E8E3D8',
-            muted: '#9BA1AE',
-            brass: '#C29B52',
-            vermilion: '#E04F26',
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      background-color: #0F1114;
-      color: #E8E3D8;
-      background-image:
-        linear-gradient(rgba(232, 227, 216, 0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(232, 227, 216, 0.022) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
-
-    /* Leica-anodized brass & slate optical reticle emblem */
-    .reticle-emblem {
-      background: radial-gradient(circle at 35% 30%, #242932 0%, #13161B 76%);
-      box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.55),
-        inset 0 1px 1px rgba(255, 255, 255, 0.1),
-        0 0 0 1.5px #2A303A,
-        0 0 0 3px #C29B52,
-        0 0 0 4.5px #0F1114;
-    }
-
-    /* Custom range slider for confidence threshold control */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: #2A303A;
-      height: 4px;
-      border-radius: 999px;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #C29B52;
-      border: 2px solid #0F1114;
-      cursor: pointer;
-    }
-
-    /* Clean white-paper print output when saving resume as PDF */
-    @media print {
-      body * { visibility: hidden; }
-      #resume-print-sheet, #resume-print-sheet * { visibility: visible; }
-      #resume-print-sheet {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: auto;
-        margin: 0;
-        padding: 14mm 16mm;
-        background: #FFFFFF !important;
-        color: #111315 !important;
-        box-shadow: none !important;
-        border: none !important;
-      }
-      .no-print { display: none !important; }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script src="/assets/site.js" defer></script>
 </head>
 <body class="font-sans antialiased selection:bg-[#E04F26]/25 selection:text-[#E8E3D8]">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-[#C29B52] focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:text-[#0F1114]">Skip to content</a>
 
-  <!-- Clipboard Confirmation Toast -->
   <div id="toast" role="status" aria-live="polite"
        class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-lg border border-[#C29B52] bg-[#16191E] px-4 py-2.5 font-mono text-xs text-[#E8E3D8] shadow-2xl">
-    <span class="h-2 w-2 rounded-full bg-[#E04F26]"></span>
-    <span id="toast-text">Copied: vennachadsaikiran@gmail.com</span>
+    <span id="toast-dot" class="h-2 w-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-text"></span>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- TOP STICKY NAVIGATION BAR                                             -->
-  <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 border-b border-[#2A303A] bg-[#0F1114]/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-4xl items-center justify-between px-5 py-3.5 sm:px-8">
+    <div class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-5 py-3.5 sm:px-8">
       <a href="#top" class="flex items-center gap-2.5 font-mono text-xs tracking-wide text-[#E8E3D8] hover:text-[#C29B52] transition">
-        <span class="inline-block h-2 w-2 rounded-full bg-[#E04F26]"></span>
-        <span class="font-semibold">SAIKIRAN GOUD VENNACHAD</span>
+        <span class="inline-block h-2 w-2 rounded-full bg-[#E04F26]" aria-hidden="true"></span>
+        <span class="font-semibold">S. G. VENNACHAD</span>
       </a>
 
-      <nav class="flex items-center gap-3 sm:gap-5 font-mono text-xs">
+      <nav aria-label="Primary" class="flex items-center gap-3 sm:gap-5 font-mono text-xs">
         <a href="#projects" class="hidden md:inline text-[#9BA1AE] hover:text-[#E8E3D8] transition">Projects</a>
         <a href="#experience" class="hidden md:inline text-[#9BA1AE] hover:text-[#E8E3D8] transition">Experience</a>
         <a href="#stack" class="hidden md:inline text-[#9BA1AE] hover:text-[#E8E3D8] transition">Stack</a>
-        <button onclick="openResumeModal()"
+        <button type="button" data-action="open-resume"
                 class="rounded border border-[#2A303A] bg-[#16191E] px-2.5 py-1.5 text-[#E8E3D8] hover:border-[#C29B52] hover:text-[#C29B52] transition">
-          Open Resume
+          Resume
         </button>
-        <button onclick="copyEmail()"
-                class="rounded bg-[#E04F26] px-2.5 py-1.5 font-medium text-[#E8E3D8] hover:bg-[#c8431d] transition">
-          Copy Email
-        </button>
+        <a href="mailto:vennachadsaikiran@gmail.com"
+           class="rounded bg-[#E04F26] px-2.5 py-1.5 font-medium text-[#E8E3D8] hover:bg-[#c8431d] transition">
+          Email me
+        </a>
       </nav>
     </div>
+    <nav aria-label="Sections" class="md:hidden border-t border-[#2A303A]">
+      <div class="mx-auto flex max-w-4xl gap-5 px-5 py-2 font-mono text-xs">
+        <a href="#projects" class="text-[#9BA1AE] hover:text-[#E8E3D8]">Projects</a>
+        <a href="#experience" class="text-[#9BA1AE] hover:text-[#E8E3D8]">Experience</a>
+        <a href="#stack" class="text-[#9BA1AE] hover:text-[#E8E3D8]">Stack</a>
+      </div>
+    </nav>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN CONTENT CONTAINER                                                -->
-  <!-- ===================================================================== -->
-  <main id="top" class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16 space-y-16">
+  <main id="main" class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16 space-y-16">
+    <span id="top"></span>
 
-    <!-- =================================================================== -->
-    <!-- 1. HERO SECTION WITH COMPACT 84PX SURVEYOR'S OPTICAL RETICLE        -->
-    <!-- =================================================================== -->
-    <section class="space-y-7">
+    <!-- Hero -->
+    <section class="space-y-7" aria-labelledby="hero-name">
       <div class="flex flex-col sm:flex-row sm:items-center gap-6">
-        <!-- Compact 84px Interactive Brass-and-Slate Surveyor's Reticle Emblem -->
-        <div id="reticle-housing"
-             title="Optical azimuth emblem — tracks cursor bearing"
+        <div id="reticle-housing" aria-hidden="true"
              class="relative h-[84px] w-[84px] shrink-0 rounded-full reticle-emblem flex items-center justify-center select-none">
-          <!-- Rotating Outer Bezel Ring -->
-          <svg id="reticle-bezel-svg" viewBox="0 0 100 100" class="absolute inset-0 h-full w-full transition-transform duration-150 ease-out">
+          <svg id="reticle-bezel-svg" viewBox="0 0 100 100" class="absolute inset-0 h-full w-full transition-transform duration-150 ease-out motion-reduce:transition-none">
             <g id="mini-bezel-ticks"></g>
-            <!-- Cardinal Labels -->
             <text x="50" y="13.5" text-anchor="middle" fill="#E04F26" font-family="IBM Plex Mono" font-size="5.5" font-weight="600">000</text>
             <text x="88" y="51.8" text-anchor="middle" fill="#9BA1AE" font-family="IBM Plex Mono" font-size="5">090</text>
             <text x="50" y="90.5" text-anchor="middle" fill="#9BA1AE" font-family="IBM Plex Mono" font-size="5">180</text>
             <text x="12" y="51.8" text-anchor="middle" fill="#9BA1AE" font-family="IBM Plex Mono" font-size="5">270</text>
           </svg>
-
-          <!-- Static Inner Reticle Crosshairs -->
           <svg viewBox="0 0 100 100" class="relative h-full w-full pointer-events-none">
             <circle cx="50" cy="50" r="24" fill="none" stroke="rgba(194, 155, 82, 0.35)" stroke-width="0.75" stroke-dasharray="2 3" />
             <line x1="50" y1="18" x2="50" y2="43" stroke="#E04F26" stroke-width="1" />
@@ -171,694 +114,478 @@
         </div>
 
         <div class="space-y-1.5">
-          <!-- Live Coordinate & Bearing Readout -->
           <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-[#9BA1AE]">
-            <span class="text-[#C29B52]">41.2705° N, 72.9470° W • WEST HAVEN, CT</span>
-            <span class="text-[#2A303A]">|</span>
-            <span id="live-bearing-readout" class="text-[#9BA1AE]">AZM 000° • CURSOR SYNC</span>
+            <span class="text-[#C29B52]">41.27° N, 72.95° W • WEST HAVEN, CT</span>
+            <span class="text-[#2A303A]" aria-hidden="true">|</span>
+            <span id="live-bearing-readout" aria-hidden="true">AZM 000°</span>
           </div>
-
-          <h1 class="font-serif text-4xl sm:text-5xl tracking-tight text-[#E8E3D8]">
-            Software &amp; Backend Engineer
+          <h1 id="hero-name" class="font-serif text-4xl sm:text-5xl tracking-tight text-[#E8E3D8]">
+            Saikiran Goud Vennachad
           </h1>
-
           <p class="font-mono text-xs sm:text-[13px] text-[#C29B52]">
-            Building Python APIs, spatial data workflows, and practical AI tooling.
+            Software &amp; Backend Engineer — Python APIs, spatial data, applied computer vision.
           </p>
         </div>
       </div>
 
-      <!-- Concise, Human 3-Sentence Intro -->
       <p class="max-w-2xl text-[15.5px] sm:text-base leading-relaxed text-[#D0CBC0]">
-        I am a Software &amp; Backend Engineer with an M.S. in Computer Science from <span class="text-[#E8E3D8] font-medium">Adelphi University</span>, based in West Haven, CT (NYC Metro) and open to remote US or hybrid opportunities. My focus is designing clean backend services with <span class="text-[#E8E3D8] font-medium">Python, FastAPI, and PostgreSQL/PostGIS</span> alongside computer vision and spatial geometry pipelines rooted in real commercial property measurement workflows. From cleaning noisy segmentation masks into valid vector polygons to shipping REST APIs, I enjoy turning messy real-world inputs into reliable software.
+        I build backend services with <span class="text-[#E8E3D8] font-medium">Python, FastAPI and PostgreSQL/PostGIS</span>, and the computer-vision and geometry pipelines that feed them, rooted in real commercial property-measurement work. Most of what I do is turning messy inputs (noisy segmentation masks, invalid polygons, duplicate detections) into data a system can trust. M.S. in Computer Science from <span class="text-[#E8E3D8] font-medium">Adelphi University</span>; based in West Haven, CT (NYC metro) and open to remote US or hybrid roles.
       </p>
 
-      <!-- Direct Action Strip -->
       <div class="flex flex-wrap items-center gap-3 pt-1 font-mono text-xs">
         <a href="https://github.com/Saikirangoudvennachad" target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center gap-2 rounded-lg border border-[#C29B52] bg-[#16191E] px-4 py-2.5 font-medium text-[#C29B52] hover:bg-[#C29B52] hover:text-[#0F1114] transition">
-          <span>GitHub (@Saikirangoudvennachad)</span>
-          <span>↗</span>
+          <span>GitHub</span><span aria-hidden="true">↗</span>
         </a>
         <a href="https://www.linkedin.com/in/saikiran-vennachad-768767219" target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center gap-2 rounded-lg border border-[#2A303A] bg-[#16191E] px-4 py-2.5 font-medium text-[#E8E3D8] hover:border-[#C29B52] hover:text-[#C29B52] transition">
-          <span>LinkedIn</span>
-          <span>↗</span>
+          <span>LinkedIn</span><span aria-hidden="true">↗</span>
         </a>
-        <button onclick="copyEmail()"
-                class="inline-flex items-center gap-2 rounded-lg border border-[#2A303A] bg-[#16191E] px-4 py-2.5 font-medium text-[#E8E3D8] hover:border-[#E04F26] transition">
-          <span>Copy Email (vennachadsaikiran@gmail.com)</span>
-        </button>
-        <button onclick="openResumeModal()"
-                class="inline-flex items-center gap-2 rounded-lg border border-[#2A303A] bg-[#1E2229] px-4 py-2.5 font-medium text-[#E8E3D8] hover:border-[#E8E3D8]/50 transition">
-          <span>View Printable Resume</span>
-        </button>
+        <span class="inline-flex items-stretch rounded-lg border border-[#2A303A] bg-[#16191E]">
+          <a href="mailto:vennachadsaikiran@gmail.com"
+             class="px-4 py-2.5 font-medium text-[#E8E3D8] hover:text-[#C29B52] transition">vennachadsaikiran@gmail.com</a>
+          <button type="button" data-action="copy-email" aria-label="Copy email address"
+                  class="border-l border-[#2A303A] px-3 text-[#9BA1AE] hover:text-[#E8E3D8] transition">Copy</button>
+        </span>
+        <a href="/resume.pdf" download="Saikiran-Vennachad-Resume.pdf"
+           class="inline-flex items-center gap-2 rounded-lg border border-[#2A303A] bg-[#1E2229] px-4 py-2.5 font-medium text-[#E8E3D8] hover:border-[#E8E3D8]/50 transition">
+          <span>Resume (PDF)</span><span aria-hidden="true">↓</span>
+        </a>
       </div>
     </section>
 
     <hr class="border-[#2A303A]" />
 
-    <!-- =================================================================== -->
-    <!-- 2. SELECTED ENGINEERING PROJECTS (3 CARDS WITH MINI-INSPECTORS)     -->
-    <!-- =================================================================== -->
-    <section id="projects" class="space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <div class="font-mono text-xs uppercase tracking-wider text-[#C29B52]">Selected Engineering Projects</div>
-          <h2 class="mt-1 font-serif text-3xl text-[#E8E3D8]">Backend, Spatial &amp; Applied Vision Work</h2>
-        </div>
-        <span class="font-mono text-xs text-[#9BA1AE]">Interactive technical inspectors included</span>
+    <!-- Projects -->
+    <section id="projects" class="scroll-mt-28 space-y-8" aria-labelledby="projects-title">
+      <div>
+        <div class="font-mono text-xs uppercase tracking-wider text-[#C29B52]">Selected Projects</div>
+        <h2 id="projects-title" class="mt-1 font-serif text-3xl text-[#E8E3D8]">Backend, Spatial &amp; Applied Vision Work</h2>
+        <p class="mt-2 text-sm text-[#9BA1AE]">Every figure below comes from the linked repository's own sample run.</p>
       </div>
 
       <div class="space-y-6">
 
-        <!-- =============================================================== -->
-        <!-- PROJECT 01: AERIAL SURFACE SEGMENTATION & POLYGON CLEANUP       -->
-        <!-- =============================================================== -->
+        <!-- 01 Polygon cleanup -->
         <article class="rounded-xl border border-[#2A303A] bg-[#16191E] p-6 sm:p-7 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
             <div>
               <div class="font-mono text-xs text-[#E04F26]">01 // SPATIAL GEOMETRY &amp; COMPUTER VISION</div>
-              <h3 class="mt-1 font-serif text-2xl text-[#E8E3D8]">
-                Aerial Surface Segmentation &amp; Polygon Cleanup
-              </h3>
+              <h3 class="mt-1 font-serif text-2xl text-[#E8E3D8]">Aerial Segmentation Mask → Polygon Cleanup</h3>
             </div>
-            <a href="https://github.com/Saikirangoudvennachad" target="_blank" rel="noopener noreferrer"
-               title="GitHub profile — repository link ready for code push"
+            <a href="https://github.com/Saikirangoudvennachad/aerial-polygon-cleanup" target="_blank" rel="noopener noreferrer"
                class="self-start inline-flex items-center gap-1.5 rounded border border-[#2A303A] bg-[#1E2229] px-3 py-1.5 font-mono text-xs text-[#E8E3D8] hover:border-[#C29B52] hover:text-[#C29B52] transition">
-              <span>GitHub Repo (Push Ready)</span>
-              <span>↗</span>
+              <span>View repo</span><span aria-hidden="true">↗</span>
             </a>
           </div>
 
           <p class="text-sm leading-relaxed text-[#D0CBC0]">
-            Converts noisy pixel segmentation masks from overhead property imagery into clean, simplified vector polygons. Combines Ramer-Douglas-Peucker vertex simplification, orthogonal corner snapping, and morphological curb recovery to handle tree overhang and shadow dropouts without manual tracing.
+            Turns noisy binary masks from overhead imagery into clean, low-vertex GeoJSON polygons that CAD and takeoff tools can use. Elliptical morphological closing bridges gaps cut by tree branches, small shadow holes are filled while real courtyards are kept, hierarchy-aware contours are mapped to ground units, then topology-preserving RDP and a collinear pass strip the staircase edges. Every run rasterizes its output and reports IoU against the cleaned mask, so tuning is measured rather than eyeballed.
           </p>
 
-          <!-- Inline Interactive Geometry Inspector -->
           <div class="rounded-lg border border-[#2A303A] bg-[#0F1114] p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-mono text-xs text-[#9BA1AE]">Polygon Cleanup Inspector:</span>
-              <div class="inline-flex rounded-md border border-[#2A303A] bg-[#16191E] p-0.5 font-mono text-xs">
-                <button id="toggle-raw-btn" onclick="setPolygonMode('raw')"
-                        class="rounded px-2.5 py-1 text-[#9BA1AE] hover:text-[#E8E3D8] transition">
-                  Raw Pixel Mask
-                </button>
-                <button id="toggle-clean-btn" onclick="setPolygonMode('clean')"
-                        class="rounded bg-[#E04F26] px-2.5 py-1 font-medium text-[#E8E3D8] transition">
-                  Simplified Polygon
-                </button>
+              <span class="font-mono text-xs text-[#9BA1AE]">Sample run · <span class="text-[#E8E3D8]">samples/raw_mask_01.png</span> at 3 cm/px</span>
+              <div class="inline-flex rounded-md border border-[#2A303A] bg-[#16191E] p-0.5 font-mono text-xs" role="group" aria-label="Polygon view">
+                <button type="button" data-poly-mode="raw" aria-pressed="false" class="poly-btn rounded px-2.5 py-1 transition">Input mask</button>
+                <button type="button" data-poly-mode="overlay" aria-pressed="true" class="poly-btn rounded px-2.5 py-1 transition">Overlay</button>
+                <button type="button" data-poly-mode="clean" aria-pressed="false" class="poly-btn rounded px-2.5 py-1 transition">Output polygon</button>
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
-              <!-- Compact SVG Diagram -->
-              <div class="md:col-span-3 rounded border border-[#2A303A] bg-[#0B0D10] p-2">
-                <svg viewBox="0 0 360 136" class="w-full h-32 block" aria-label="Polygon simplification comparison diagram">
-                  <rect x="0" y="0" width="360" height="136" fill="#0D1014" />
-                  <!-- Coordinate Grid -->
-                  <g stroke="rgba(232,227,216,0.05)" stroke-width="1">
-                    <line x1="0" y1="34" x2="360" y2="34" />
-                    <line x1="0" y1="68" x2="360" y2="68" />
-                    <line x1="0" y1="102" x2="360" y2="102" />
-                    <line x1="90" y1="0" x2="90" y2="136" />
-                    <line x1="180" y1="0" x2="180" y2="136" />
-                    <line x1="270" y1="0" x2="270" y2="136" />
+              <div class="md:col-span-2 rounded border border-[#2A303A] bg-[#0B0D10] p-2">
+                <svg id="poly-svg" data-mode="overlay" viewBox="0 0 30 30" class="block w-full aspect-square" role="img"
+                     aria-label="Input segmentation mask of an L-shaped roof with branch gaps, shadow holes and speckle noise, overlaid with the cleaned 13-vertex output polygon">
+                  <defs>
+                    <mask id="raw-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="30" height="30">
+                      <image href="/assets/img/raw_mask_01.png" x="0" y="0" width="30" height="30" />
+                    </mask>
+                  </defs>
+                  <rect width="30" height="30" fill="#0D1014" />
+                  <g stroke="rgba(232,227,216,0.05)" stroke-width="0.05">
+                    <path d="M0 5H30M0 10H30M0 15H30M0 20H30M0 25H30M5 0V30M10 0V30M15 0V30M20 0V30M25 0V30" />
                   </g>
-
-                  <!-- Tree Canopy & Shadow Obstructions -->
-                  <circle cx="118" cy="22" r="20" fill="#1C3D2E" opacity="0.9" />
-                  <circle cx="240" cy="20" r="19" fill="#1C3D2E" opacity="0.9" />
-                  <text x="118" y="14" text-anchor="middle" fill="#86EFAC" font-family="IBM Plex Mono" font-size="6.5">TREE OVERHANG</text>
-                  <text x="240" y="14" text-anchor="middle" fill="#86EFAC" font-family="IBM Plex Mono" font-size="6.5">SHADOW EDGE</text>
-
-                  <!-- Raw Staircase Mask + Canopy Dropout -->
-                  <g id="svg-raw-layer" class="hidden">
-                    <polygon points="44,28 92,28 100,37 118,48 136,37 144,28 214,28 224,38 240,46 256,38 266,28 316,28 320,35 313,42 320,49 313,56 320,63 313,70 320,77 313,84 320,91 316,110 44,110 40,92 47,80 40,68 47,56 40,44"
-                             fill="rgba(224, 79, 38, 0.22)" stroke="#E04F26" stroke-width="1.75" />
-                  </g>
-
-                  <!-- Simplified & Orthogonal Polygon -->
-                  <g id="svg-clean-layer">
-                    <polygon points="44,28 316,28 316,110 44,110"
-                             fill="rgba(52, 211, 153, 0.16)" stroke="#34D399" stroke-width="2" />
-                    <circle cx="44" cy="28" r="3.5" fill="#E8E3D8" />
-                    <circle cx="316" cy="28" r="3.5" fill="#E8E3D8" />
-                    <circle cx="316" cy="110" r="3.5" fill="#E8E3D8" />
-                    <circle cx="44" cy="110" r="3.5" fill="#E8E3D8" />
+                  <rect class="layer-raw" width="30" height="30" fill="#E04F26" mask="url(#raw-mask)" />
+                  <g class="layer-clean">
+                    <path fill="rgba(52,211,153,0.14)" stroke="#34D399" stroke-width="0.22" stroke-linejoin="round" fill-rule="evenodd"
+                          d="M9.045 3.765L7.425 9.105L7.155 9.195L7.245 9.735L3.615 21.555L12.225 24.165L15.165 14.565L23.235 16.905L25.665 8.865Z
+                             M10.785 7.455L14.475 8.595L13.605 11.415L9.855 10.275Z" />
+                    <g fill="#E8E3D8">
+                      <circle cx="9.045" cy="3.765" r="0.32"/><circle cx="7.425" cy="9.105" r="0.32"/><circle cx="7.155" cy="9.195" r="0.32"/>
+                      <circle cx="7.245" cy="9.735" r="0.32"/><circle cx="3.615" cy="21.555" r="0.32"/><circle cx="12.225" cy="24.165" r="0.32"/>
+                      <circle cx="15.165" cy="14.565" r="0.32"/><circle cx="23.235" cy="16.905" r="0.32"/><circle cx="25.665" cy="8.865" r="0.32"/>
+                      <circle cx="10.785" cy="7.455" r="0.32"/><circle cx="14.475" cy="8.595" r="0.32"/><circle cx="13.605" cy="11.415" r="0.32"/>
+                      <circle cx="9.855" cy="10.275" r="0.32"/>
+                    </g>
                   </g>
                 </svg>
               </div>
 
-              <!-- Live Vertex & Payload Readout -->
-              <div class="md:col-span-2 space-y-2 font-mono text-xs">
-                <div class="rounded border border-[#2A303A] bg-[#16191E] p-2.5">
-                  <div class="text-[10px] text-[#9BA1AE]">PIPELINE STAGE</div>
-                  <div id="poly-status-text" class="mt-0.5 font-semibold text-emerald-400">
-                    RDP Simplified + Orthogonal Snap
+              <div class="md:col-span-3 space-y-2 font-mono text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="rounded border border-[#2A303A] bg-[#16191E] p-2.5">
+                    <div class="text-[11px] text-[#9BA1AE]">VERTICES</div>
+                    <div class="mt-0.5 text-[#E8E3D8]">2,743 → <span class="text-emerald-400 font-semibold">13</span> <span class="text-[#9BA1AE]">(−99.5%)</span></div>
+                  </div>
+                  <div class="rounded border border-[#2A303A] bg-[#16191E] p-2.5">
+                    <div class="text-[11px] text-[#9BA1AE]">IoU VS. CLEANED MASK</div>
+                    <div class="mt-0.5 text-emerald-400 font-semibold">0.9928</div>
+                  </div>
+                  <div class="rounded border border-[#2A303A] bg-[#16191E] p-2.5">
+                    <div class="text-[11px] text-[#9BA1AE]">OUTPUT</div>
+                    <div class="mt-0.5 text-[#E8E3D8]">1 valid polygon, 1 hole kept</div>
+                  </div>
+                  <div class="rounded border border-[#2A303A] bg-[#16191E] p-2.5">
+                    <div class="text-[11px] text-[#9BA1AE]">AREA · RUNTIME</div>
+                    <div class="mt-0.5 text-[#E8E3D8]">226.7 m² · ~9 ms</div>
                   </div>
                 </div>
-                <div class="rounded border border-[#2A303A] bg-[#16191E] p-2.5">
-                  <div class="text-[10px] text-[#9BA1AE]">VERTEX REDUCTION</div>
-                  <div id="poly-metrics-text" class="mt-0.5 text-[#E8E3D8]">
-                    3,840 px → 14 vertices • 1.1 KB GeoJSON
-                  </div>
-                </div>
+                <p class="text-[11px] leading-relaxed text-[#9BA1AE]">
+                  Input: L-shaped roof rotated 17° with a courtyard, three branch strokes, four shadow holes and 40 speckles. Output shown at ε = 0.20 m; at 0.30 m it reaches the ideal 10 vertices.
+                </p>
               </div>
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-[#9BA1AE]">
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5 text-[#E8E3D8]">Python</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">PyTorch</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">OpenCV</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">Shapely</span>
-          </div>
+          <ul class="flex flex-wrap gap-1.5 font-mono text-[11px] text-[#9BA1AE]" aria-label="Technologies">
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5 text-[#E8E3D8]">Python</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">OpenCV</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">NumPy</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">Shapely</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">GeoJSON</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">Pytest</li>
+          </ul>
         </article>
 
-        <!-- =============================================================== -->
-        <!-- PROJECT 02: GEOSPATIAL PROPERTY & SPATIAL QUERY API             -->
-        <!-- =============================================================== -->
+        <!-- 02 Parcel API -->
         <article class="rounded-xl border border-[#2A303A] bg-[#16191E] p-6 sm:p-7 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
             <div>
               <div class="font-mono text-xs text-[#C29B52]">02 // BACKEND &amp; SPATIAL DATA ENGINEERING</div>
-              <h3 class="mt-1 font-serif text-2xl text-[#E8E3D8]">
-                Geospatial Property &amp; Spatial Query API
-              </h3>
+              <h3 class="mt-1 font-serif text-2xl text-[#E8E3D8]">Geospatial Parcel API</h3>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="toggleApiSample()"
-                      class="rounded border border-[#2A303A] bg-[#0F1114] px-3 py-1.5 font-mono text-xs text-[#C29B52] hover:border-[#C29B52] transition">
-                <span id="api-toggle-label">Sample FastAPI Response ▾</span>
-              </button>
-              <a href="https://github.com/Saikirangoudvennachad" target="_blank" rel="noopener noreferrer"
-                 title="GitHub profile — repository link ready for code push"
-                 class="inline-flex items-center gap-1.5 rounded border border-[#2A303A] bg-[#1E2229] px-3 py-1.5 font-mono text-xs text-[#E8E3D8] hover:border-[#C29B52] hover:text-[#C29B52] transition">
-                <span>GitHub Repo</span>
-                <span>↗</span>
-              </a>
-            </div>
-          </div>
-
-          <p class="text-sm leading-relaxed text-[#D0CBC0]">
-            REST API service built with FastAPI and PostgreSQL/PostGIS that ingests GeoJSON boundaries, validates and repairs polygon topology (<code class="font-mono text-xs text-[#E8E3D8]">ST_IsValid</code> / <code class="font-mono text-xs text-[#E8E3D8]">ST_MakeValid</code>), computes area and perimeter metrics, and indexes parcels with GiST spatial indexes for fast bounding-box queries.
-          </p>
-
-          <!-- Expandable Sample FastAPI Response JSON Drawer -->
-          <div id="api-sample-block" class="hidden rounded-lg border border-[#2A303A] bg-[#0B0D10] p-4 font-mono text-xs overflow-x-auto space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9BA1AE] border-b border-[#2A303A] pb-2">
-              <span>POST /api/v1/parcels/ingest</span>
-              <span class="text-emerald-400">200 OK • PostGIS ST_IsValid = true</span>
-            </div>
-            <pre class="leading-relaxed text-[#D0CBC0]"><code>{
-  "parcel_id": "WH-0412-N",
-  "status": "validated",
-  "topology": {
-    "st_is_valid": true,
-    "srid": 4326,
-    "vertex_count": 14
-  },
-  "metrics": {
-    "surface_type": "impervious_lot",
-    "area_sq_ft": 18420.5,
-    "perimeter_ft": 588.0
-  },
-  "geometry": {
-    "type": "Polygon",
-    "coordinates": [[[-72.9465, 41.2708], [-72.9451, 41.2708], [-72.9451, 41.2696], [-72.9465, 41.2696], [-72.9465, 41.2708]]]
-  }
-}</code></pre>
-          </div>
-
-          <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-[#9BA1AE]">
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5 text-[#E8E3D8]">Python</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5 text-[#E8E3D8]">FastAPI</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5 text-[#E8E3D8]">PostgreSQL</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5 text-[#E8E3D8]">PostGIS</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">Docker</span>
-          </div>
-        </article>
-
-        <!-- =============================================================== -->
-        <!-- PROJECT 03: AERIAL OBJECT DETECTION & WORKFLOW POC              -->
-        <!-- =============================================================== -->
-        <article class="rounded-xl border border-[#2A303A] bg-[#16191E] p-6 sm:p-7 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-            <div>
-              <div class="font-mono text-xs text-[#C29B52]">03 // APPLIED AI WORKFLOWS &amp; SOLUTIONS POC</div>
-              <h3 class="mt-1 font-serif text-2xl text-[#E8E3D8]">
-                Aerial Object Detection &amp; Workflow POC
-              </h3>
-            </div>
-            <a href="https://github.com/Saikirangoudvennachad" target="_blank" rel="noopener noreferrer"
-               title="GitHub profile — repository link ready for code push"
+            <a href="https://github.com/Saikirangoudvennachad/geospatial-parcel-api" target="_blank" rel="noopener noreferrer"
                class="self-start inline-flex items-center gap-1.5 rounded border border-[#2A303A] bg-[#1E2229] px-3 py-1.5 font-mono text-xs text-[#E8E3D8] hover:border-[#C29B52] hover:text-[#C29B52] transition">
-              <span>GitHub Repo</span>
-              <span>↗</span>
+              <span>View repo</span><span aria-hidden="true">↗</span>
             </a>
           </div>
 
           <p class="text-sm leading-relaxed text-[#D0CBC0]">
-            End-to-end detection workflow prototype pairing pretrained aerial vision models with confidence thresholding, <code class="font-mono text-xs text-[#E8E3D8]">supervision</code> annotation utilities, and structured JSON output exposed over a lightweight FastAPI endpoint for downstream automation.
+            FastAPI + PostGIS service that validates, repairs, optionally simplifies and stores property parcels, then serves them through indexed bounding-box search. Pydantic guardrails normalize input in process; one PostGIS round trip runs <code class="font-mono text-xs text-[#E8E3D8]">ST_MakeValid</code> only when <code class="font-mono text-xs text-[#E8E3D8]">ST_IsValid</code> fails, simplifies in metres with a validity fallback, and measures area on the WGS84 ellipsoid. Search uses a GiST index for <code class="font-mono text-xs text-[#E8E3D8]">&amp;&amp;</code> then an exact <code class="font-mono text-xs text-[#E8E3D8]">ST_Intersects</code>. 42 tests run against real PostGIS in CI.
           </p>
 
-          <!-- Interactive Confidence-Threshold Preview (0.30 to 0.85) -->
-          <div class="rounded-lg border border-[#2A303A] bg-[#0F1114] p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <label for="conf-slider" class="font-mono text-xs text-[#9BA1AE]">
-                Confidence Threshold Gate: <span id="conf-value-display" class="font-semibold text-[#C29B52]">0.55</span>
-              </label>
-              <input id="conf-slider" type="range" min="0.30" max="0.85" step="0.05" value="0.55"
-                     oninput="updateConfidencePreview(this.value)"
-                     class="w-44 sm:w-56" />
+          <div class="rounded-lg border border-[#2A303A] bg-[#0B0D10] font-mono text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#2A303A] px-4 py-2 text-[11px] text-[#9BA1AE]">
+              <span>POST /api/v1/parcels/ingest · self-intersecting, unclosed "bow-tie"</span>
+              <span class="text-emerald-400">201 Created · repaired</span>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-xs">
-              <div id="det-card-1" class="rounded border border-emerald-500/40 bg-[#16191E] p-2.5 transition">
-                <div class="flex items-center justify-between">
-                  <span class="text-[#E8E3D8] font-medium">main_structure</span>
-                  <span class="text-emerald-400">0.91</span>
-                </div>
-                <div class="mt-1 text-[11px] text-emerald-400">ACCEPTED → JSON</div>
-              </div>
-
-              <div id="det-card-2" class="rounded border border-emerald-500/40 bg-[#16191E] p-2.5 transition">
-                <div class="flex items-center justify-between">
-                  <span class="text-[#E8E3D8] font-medium">paved_apron</span>
-                  <span class="text-emerald-400">0.68</span>
-                </div>
-                <div id="det-card-2-status" class="mt-1 text-[11px] text-emerald-400">ACCEPTED → JSON</div>
-              </div>
-
-              <div id="det-card-3" class="rounded border border-[#2A303A] bg-[#16191E]/50 p-2.5 opacity-60 transition">
-                <div class="flex items-center justify-between">
-                  <span class="text-[#E8E3D8] font-medium">shadow_artifact</span>
-                  <span class="text-[#E04F26]">0.38</span>
-                </div>
-                <div id="det-card-3-status" class="mt-1 text-[11px] text-[#E04F26]">FILTERED OUT</div>
-              </div>
+            <div class="grid grid-cols-1">
+              <pre class="overflow-x-auto p-4 leading-relaxed text-[#9BA1AE] border-b border-[#2A303A]"><code><span class="text-[#C29B52]">// request</span>
+{
+  "name": "lot 12",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[[0,0], [0.001,0.001], [0.001,0], [0,0.001]]]
+  }
+}</code></pre>
+              <pre class="overflow-x-auto p-4 leading-relaxed text-[#D0CBC0]"><code><span class="text-[#C29B52]">// response .report</span>
+{
+  "input_valid": false,
+  "invalid_reason": "Self-intersection[0.0005 0.0005]",
+  "repaired": true,
+  "simplified": false,
+  "vertices_received": 5,
+  "vertices_stored": 8,
+  "normalizations": ["exterior ring: closed unclosed ring"]
+}</code></pre>
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-[#9BA1AE]">
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5 text-[#E8E3D8]">Python</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">Roboflow Inference</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">Supervision</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5 text-[#E8E3D8]">FastAPI</span>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[420px] font-mono text-xs">
+              <caption class="mb-2 text-left text-[11px] text-[#9BA1AE]">Simplification on a 2,000-vertex circular parcel (~100 m radius)</caption>
+              <thead class="text-[11px] text-[#9BA1AE]">
+                <tr class="border-b border-[#2A303A]"><th scope="col" class="py-1.5 text-left font-normal">Tolerance</th><th scope="col" class="text-right font-normal">Vertices</th><th scope="col" class="text-right font-normal">GeoJSON</th><th scope="col" class="text-right font-normal">Area change</th></tr>
+              </thead>
+              <tbody class="text-[#D0CBC0]">
+                <tr class="border-b border-[#2A303A]/60"><td class="py-1.5">none</td><td class="text-right">2,001</td><td class="text-right">61.6 KB</td><td class="text-right">—</td></tr>
+                <tr class="border-b border-[#2A303A]/60"><td class="py-1.5">0.1 m</td><td class="text-right">129</td><td class="text-right">3.9 KB</td><td class="text-right">0.04%</td></tr>
+                <tr class="border-b border-[#2A303A]/60"><td class="py-1.5">0.5 m</td><td class="text-right">65</td><td class="text-right">2.0 KB</td><td class="text-right">0.16%</td></tr>
+                <tr><td class="py-1.5">1.0 m</td><td class="text-right">33</td><td class="text-right">1.0 KB</td><td class="text-right">0.64%</td></tr>
+              </tbody>
+            </table>
           </div>
+
+          <ul class="flex flex-wrap gap-1.5 font-mono text-[11px] text-[#9BA1AE]" aria-label="Technologies">
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5 text-[#E8E3D8]">FastAPI</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5 text-[#E8E3D8]">PostgreSQL 16 / PostGIS 3.4</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">Pydantic v2</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">SQLAlchemy 2 (async) / GeoAlchemy2</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">Docker Compose</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">GitHub Actions</li>
+          </ul>
         </article>
 
+        <!-- 03 Detection workflow -->
+        <article class="rounded-xl border border-[#2A303A] bg-[#16191E] p-6 sm:p-7 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div>
+              <div class="font-mono text-xs text-[#C29B52]">03 // APPLIED AI WORKFLOWS</div>
+              <h3 class="mt-1 font-serif text-2xl text-[#E8E3D8]">Aerial Object Detection Workflow</h3>
+            </div>
+            <a href="https://github.com/Saikirangoudvennachad/aerial-detection-workflow" target="_blank" rel="noopener noreferrer"
+               class="self-start inline-flex items-center gap-1.5 rounded border border-[#2A303A] bg-[#1E2229] px-3 py-1.5 font-mono text-xs text-[#E8E3D8] hover:border-[#C29B52] hover:text-[#C29B52] transition">
+              <span>View repo</span><span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <p class="text-sm leading-relaxed text-[#D0CBC0]">
+            A detection pipeline kept deliberately outside the web server: it runs a Roboflow model over overhead tiles, applies confidence gating, class filtering and NMS to remove duplicate boxes along tile edges, and writes Pydantic-validated JSON that a backend can ingest directly. An offline mock backend lets the 21-test suite run with no GPU, network or API key.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-start">
+            <figure class="md:col-span-2 space-y-1.5">
+              <img src="/assets/img/detection_preview.jpg" width="640" height="640" loading="lazy" decoding="async"
+                   alt="Aerial tile of downtown Pensacola with red boxes around 15 detected cars and one green box labelled van over a planted street median"
+                   class="w-full rounded border border-[#2A303A]" />
+              <figcaption class="font-mono text-[11px] text-[#9BA1AE]">NOAA tile, downtown Pensacola FL, ~0.13 m/px. Public domain.</figcaption>
+            </figure>
+            <div class="md:col-span-3 overflow-x-auto">
+              <table class="w-full font-mono text-xs">
+                <caption class="mb-2 text-left text-[11px] text-[#9BA1AE]">Live run, public "Aerial Traffic Detection v8" model, honest results</caption>
+                <tbody class="text-[#D0CBC0]">
+                  <tr class="border-b border-[#2A303A]/60"><th scope="row" class="py-1.5 pr-3 text-left font-normal text-[#9BA1AE]">Kept</th><td>16 detections (15 car, 1 van)</td></tr>
+                  <tr class="border-b border-[#2A303A]/60"><th scope="row" class="py-1.5 pr-3 text-left font-normal text-[#9BA1AE]">Correct</th><td class="text-emerald-400">All 15 cars are real (conf. 0.39–0.89)</td></tr>
+                  <tr class="border-b border-[#2A303A]/60"><th scope="row" class="py-1.5 pr-3 text-left font-normal text-[#9BA1AE]">False positive</th><td class="text-[#E04F26]">"van" 0.51 is a planted median</td></tr>
+                  <tr class="border-b border-[#2A303A]/60"><th scope="row" class="py-1.5 pr-3 text-left font-normal text-[#9BA1AE]">Missed</th><td>~10 parked cars (curbside row)</td></tr>
+                  <tr><th scope="row" class="py-1.5 pr-3 text-left font-normal text-[#9BA1AE]">Latency</th><td>46.8 ms inference · 0.6 ms post-process (Apple-silicon CPU)</td></tr>
+                </tbody>
+              </table>
+              <p class="mt-3 text-[11px] leading-relaxed text-[#9BA1AE]">
+                Three Universe models were compared; this was the only one that found vehicles without boxing whole rooftops. The misses come from a drone-trained model meeting 13 cm imagery, so the next step is fine-tuning on orthoimagery or slicing tiles before inference.
+              </p>
+            </div>
+          </div>
+
+          <ul class="flex flex-wrap gap-1.5 font-mono text-[11px] text-[#9BA1AE]" aria-label="Technologies">
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5 text-[#E8E3D8]">Python</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">Roboflow inference</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">supervision</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">OpenCV</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">Pydantic</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-0.5">Pytest</li>
+          </ul>
+        </article>
+
+        <!-- More repos -->
+        <div class="rounded-xl border border-[#2A303A] bg-[#16191E]/60 p-5">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-[#9BA1AE]">More on GitHub</h3>
+          <ul class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <li>
+              <a href="https://github.com/Saikirangoudvennachad/fraud-detection-api" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-[#E8E3D8] hover:text-[#C29B52]">fraud-detection-api ↗</a>
+              <p class="mt-1 text-xs leading-relaxed text-[#9BA1AE]">FastAPI inference service for an XGBoost/RandomForest model trained with SMOTE, in Docker.</p>
+            </li>
+            <li>
+              <a href="https://github.com/Saikirangoudvennachad/distributed-data-processing" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-[#E8E3D8] hover:text-[#C29B52]">distributed-data-processing ↗</a>
+              <p class="mt-1 text-xs leading-relaxed text-[#9BA1AE]">PySpark ETL: CSV ingest, data-quality checks, transforms, date-partitioned Parquet.</p>
+            </li>
+            <li>
+              <a href="https://github.com/Saikirangoudvennachad/face-attendance-opencv" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-[#E8E3D8] hover:text-[#C29B52]">face-attendance-opencv ↗</a>
+              <p class="mt-1 text-xs leading-relaxed text-[#9BA1AE]">Desktop attendance app: webcam enrollment, OpenCV LBPH recognition, SQLite log.</p>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <hr class="border-[#2A303A]" />
 
-    <!-- =================================================================== -->
-    <!-- 3. EXPERIENCE & EDUCATION TIMELINE                                  -->
-    <!-- =================================================================== -->
-    <section id="experience" class="space-y-8">
+    <!-- Experience -->
+    <section id="experience" class="scroll-mt-28 space-y-8" aria-labelledby="experience-title">
       <div>
         <div class="font-mono text-xs uppercase tracking-wider text-[#C29B52]">Background</div>
-        <h2 class="mt-1 font-serif text-3xl text-[#E8E3D8]">Experience &amp; Education</h2>
+        <h2 id="experience-title" class="mt-1 font-serif text-3xl text-[#E8E3D8]">Experience &amp; Education</h2>
       </div>
 
-      <div class="space-y-7 border-l border-[#2A303A] pl-6">
-
-        <!-- PropertyMeasure.ai -->
-        <div class="relative space-y-1.5">
-          <span class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#E04F26] bg-[#0F1114]"></span>
+      <ol class="space-y-7 border-l border-[#2A303A] pl-6">
+        <li class="relative space-y-1.5">
+          <span class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#E04F26] bg-[#0F1114]" aria-hidden="true"></span>
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <h3 class="text-base font-semibold text-[#E8E3D8]">
-              Software / Computer Vision Engineer — <span class="text-[#C29B52]">PropertyMeasure.ai</span>
-            </h3>
-            <span class="font-mono text-xs text-[#9BA1AE]">Jan 2025 — Present • Aerial &amp; Spatial Workflows</span>
-          </div>
-          <p class="text-sm leading-relaxed text-[#D0CBC0]">
-            Building and refining Python workflows for aerial imagery processing, automated property feature extraction, and polygon post-processing—converting raw segmentation outputs into clean spatial boundaries ready for backend storage and measurement.
-          </p>
-        </div>
-
-        <!-- Executive Landscaping Inc. -->
-        <div class="relative space-y-1.5">
-          <span class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#C29B52] bg-[#0F1114]"></span>
-          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <h3 class="text-base font-semibold text-[#E8E3D8]">
-              Software Engineer — <span class="text-[#C29B52]">Executive Landscaping Inc.</span>
-            </h3>
+            <h3 class="text-base font-semibold text-[#E8E3D8]">Software Engineer — <span class="text-[#C29B52]">Executive Landscaping Inc.</span></h3>
             <span class="font-mono text-xs text-[#9BA1AE]">Jun 2026 — Present • North Haven, CT</span>
           </div>
           <p class="text-sm leading-relaxed text-[#D0CBC0]">
-            Built structured pre-bidding, property measurement, and proposal data workflows; identified manual spreadsheet and site-takeoff bottlenecks that directly informed automated spatial measurement tooling.
+            Build structured pre-bidding, property-measurement and proposal data workflows, and identify the manual spreadsheet and site-takeoff steps worth automating.
           </p>
-        </div>
+        </li>
 
-        <!-- Adelphi University -->
-        <div class="relative space-y-1.5">
-          <span class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#9BA1AE] bg-[#0F1114]"></span>
+        <li class="relative space-y-1.5">
+          <span class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#C29B52] bg-[#0F1114]" aria-hidden="true"></span>
           <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <h3 class="text-base font-semibold text-[#E8E3D8]">
-              Master of Science (M.S.) in Computer Science — <span class="text-[#C29B52]">Adelphi University</span>
-            </h3>
+            <h3 class="text-base font-semibold text-[#E8E3D8]">Software / Computer Vision Engineer — <span class="text-[#C29B52]">PropertyMeasure.ai</span></h3>
+            <span class="font-mono text-xs text-[#9BA1AE]">Jan 2025 — Present • Aerial &amp; spatial workflows</span>
+          </div>
+          <p class="text-sm leading-relaxed text-[#D0CBC0]">
+            Build Python workflows for aerial imagery processing, automated property feature extraction and polygon post-processing, converting raw segmentation output into clean spatial boundaries ready for storage and measurement.
+          </p>
+        </li>
+
+        <li class="relative space-y-1.5">
+          <span class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#9BA1AE] bg-[#0F1114]" aria-hidden="true"></span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <h3 class="text-base font-semibold text-[#E8E3D8]">M.S. in Computer Science — <span class="text-[#C29B52]">Adelphi University</span></h3>
             <span class="font-mono text-xs text-[#9BA1AE]">Garden City, NY</span>
           </div>
           <p class="text-sm leading-relaxed text-[#D0CBC0]">
-            Graduate coursework and applied engineering in data structures &amp; algorithms, relational databases, backend software systems, and computer vision.
+            Coursework in data structures and algorithms, relational databases, backend systems and computer vision.
           </p>
-        </div>
-
-      </div>
+        </li>
+      </ol>
     </section>
 
     <hr class="border-[#2A303A]" />
 
-    <!-- =================================================================== -->
-    <!-- 4. CORE TECHNICAL STACK (COMPACT, SCANNABLE GRID)                   -->
-    <!-- =================================================================== -->
-    <section id="stack" class="space-y-6">
+    <!-- Stack -->
+    <section id="stack" class="scroll-mt-28 space-y-6" aria-labelledby="stack-title">
       <div>
         <div class="font-mono text-xs uppercase tracking-wider text-[#C29B52]">Technical Stack</div>
-        <h2 class="mt-1 font-serif text-3xl text-[#E8E3D8]">Core Tools &amp; Technologies</h2>
+        <h2 id="stack-title" class="mt-1 font-serif text-3xl text-[#E8E3D8]">Core Tools &amp; Technologies</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Backend & APIs -->
         <div class="rounded-xl border border-[#2A303A] bg-[#16191E] p-5 space-y-3">
-          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-[#E04F26]">Backend &amp; APIs</div>
-          <div class="flex flex-wrap gap-1.5 font-mono text-xs text-[#D0CBC0]">
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Python (OOP, Async)</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">FastAPI</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">RESTful APIs</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Pydantic</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Pytest</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Docker</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Git / GitHub</span>
-          </div>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#E04F26]">Backend &amp; APIs</h3>
+          <ul class="flex flex-wrap gap-1.5 font-mono text-xs text-[#D0CBC0]">
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Python (async)</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">FastAPI</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Pydantic v2</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">SQLAlchemy 2</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Pytest</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Docker / Compose</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">GitHub Actions</li>
+          </ul>
         </div>
-
-        <!-- Data & Spatial -->
         <div class="rounded-xl border border-[#2A303A] bg-[#16191E] p-5 space-y-3">
-          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-[#C29B52]">Data &amp; Spatial</div>
-          <div class="flex flex-wrap gap-1.5 font-mono text-xs text-[#D0CBC0]">
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">PostgreSQL</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">PostGIS (ST_IsValid)</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Spatial Indexing</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">GeoJSON</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Shapely</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">SQL</span>
-          </div>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#C29B52]">Data &amp; Spatial</h3>
+          <ul class="flex flex-wrap gap-1.5 font-mono text-xs text-[#D0CBC0]">
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">PostgreSQL</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">PostGIS</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">GiST indexing</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">GeoAlchemy2</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Shapely</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">GeoJSON</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">PySpark</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">SQL</li>
+          </ul>
         </div>
-
-        <!-- Vision & Applied AI -->
         <div class="rounded-xl border border-[#2A303A] bg-[#16191E] p-5 space-y-3">
-          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-[#C29B52]">Vision &amp; Applied AI</div>
-          <div class="flex flex-wrap gap-1.5 font-mono text-xs text-[#D0CBC0]">
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">PyTorch</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">OpenCV</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Roboflow Inference</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Supervision</span>
-            <span class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">NumPy</span>
-          </div>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#C29B52]">Vision &amp; Applied AI</h3>
+          <ul class="flex flex-wrap gap-1.5 font-mono text-xs text-[#D0CBC0]">
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">OpenCV</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">NumPy</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">PyTorch</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">Roboflow inference</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">supervision</li>
+            <li class="rounded border border-[#2A303A] bg-[#1E2229] px-2.5 py-1">scikit-learn / XGBoost</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- FOOTER                                                              -->
-    <!-- =================================================================== -->
     <footer class="border-t border-[#2A303A] pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-[#9BA1AE]">
-      <div class="text-[#E8E3D8]">Saikiran Goud Vennachad • West Haven, CT (NYC Metro)</div>
-
+      <div class="text-[#E8E3D8]">Saikiran Goud Vennachad • West Haven, CT (NYC metro)</div>
       <div class="flex flex-wrap items-center gap-4">
         <a href="https://github.com/Saikirangoudvennachad" target="_blank" rel="noopener noreferrer" class="hover:text-[#E8E3D8] transition">GitHub</a>
         <a href="https://www.linkedin.com/in/saikiran-vennachad-768767219" target="_blank" rel="noopener noreferrer" class="hover:text-[#E8E3D8] transition">LinkedIn</a>
-        <button onclick="openResumeModal()" class="hover:text-[#E8E3D8] transition">Resume</button>
-        <button onclick="copyEmail()" class="text-[#C29B52] hover:underline">vennachadsaikiran@gmail.com</button>
+        <button type="button" data-action="open-resume" class="hover:text-[#E8E3D8] transition">Resume</button>
+        <a href="mailto:vennachadsaikiran@gmail.com" class="text-[#C29B52] hover:underline">vennachadsaikiran@gmail.com</a>
       </div>
     </footer>
-
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- 5. PRINTABLE / SAVE-AS-PDF 1-PAGE RESUME MODAL                        -->
-  <!-- ===================================================================== -->
-  <div id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title"
-       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-xs">
-    <div class="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-[#C29B52] bg-[#F7F5F0] p-6 sm:p-10 shadow-2xl">
-      <!-- Top Modal Controls (Hidden on Print) -->
-      <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-neutral-300 pb-4 font-mono text-xs">
-        <span id="resume-modal-title" class="font-semibold text-[#111315]">RESUME // PRINT OR SAVE AS PDF</span>
-        <div class="flex items-center gap-2">
-          <button onclick="window.print()"
-                  class="rounded bg-[#E04F26] px-3.5 py-1.5 font-semibold text-white hover:bg-[#c8431d] transition">
-            Print / Save as PDF
-          </button>
-          <button onclick="closeResumeModal()"
-                  class="rounded border border-neutral-400 px-3 py-1.5 text-neutral-800 hover:bg-neutral-200 transition">
-            Close ✕
-          </button>
-        </div>
-      </div>
-
-      <!-- Crisp White-Paper Printable Resume Sheet -->
-      <div id="resume-print-sheet" class="space-y-5 text-[#111315]">
-        <div class="border-b-2 border-[#111315] pb-3 text-center">
-          <h2 class="text-2xl font-bold tracking-tight">Saikiran Goud Vennachad</h2>
-          <p class="mt-1 font-mono text-[11px] sm:text-xs text-neutral-700">
-            West Haven, CT (NYC Metro) • vennachadsaikiran@gmail.com • linkedin.com/in/saikiran-vennachad-768767219 • github.com/Saikirangoudvennachad
-          </p>
-        </div>
-
-        <!-- Summary -->
-        <div>
-          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-[#E04F26] border-b border-neutral-300 pb-1">Summary</h3>
-          <p class="mt-2 text-xs leading-relaxed text-neutral-800">
-            Software &amp; Backend Engineer with an M.S. in Computer Science (Adelphi University) focused on building Python backend services, FastAPI REST APIs, PostgreSQL/PostGIS spatial data pipelines, and applied computer vision workflows for automated property and geospatial measurement.
-          </p>
-        </div>
-
-        <!-- Technical Skills -->
-        <div>
-          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-[#E04F26] border-b border-neutral-300 pb-1">Technical Skills</h3>
-          <div class="mt-2 space-y-1 text-xs text-neutral-800">
-            <p><strong>Backend &amp; APIs:</strong> Python (OOP, Async), FastAPI, RESTful APIs, Pydantic, Pytest, Docker, Git/GitHub</p>
-            <p><strong>Data &amp; Spatial:</strong> PostgreSQL, PostGIS (ST_IsValid, ST_MakeValid, GiST Spatial Indexing), GeoJSON, Shapely, SQL</p>
-            <p><strong>Vision &amp; Applied AI:</strong> PyTorch, OpenCV, Roboflow (Inference, Supervision), NumPy, Ramer-Douglas-Peucker Polygon Simplification</p>
-          </div>
-        </div>
-
-        <!-- Experience -->
-        <div>
-          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-[#E04F26] border-b border-neutral-300 pb-1">Experience</h3>
-          <div class="mt-2 space-y-3 text-xs text-neutral-800">
-            <div>
-              <div class="flex flex-wrap justify-between font-bold">
-                <span>Software / Computer Vision Engineer — PropertyMeasure.ai</span>
-                <span class="font-mono font-normal text-neutral-600">Jan 2025 — Present • Aerial &amp; Spatial Workflows</span>
-              </div>
-              <ul class="mt-1 list-disc pl-5 space-y-1">
-                <li>Build Python workflows for aerial imagery processing, automated property feature extraction, and polygon post-processing.</li>
-                <li>Implement vector simplification and edge-cleanup logic to convert raw segmentation masks into valid, low-vertex spatial polygons.</li>
-              </ul>
-            </div>
-
-            <div>
-              <div class="flex flex-wrap justify-between font-bold">
-                <span>Software Engineer — Executive Landscaping Inc.</span>
-                <span class="font-mono font-normal text-neutral-600">Jun 2026 — Present • North Haven, CT</span>
-              </div>
-              <ul class="mt-1 list-disc pl-5 space-y-1">
-                <li>Built structured pre-bidding, property measurement, and proposal data workflows; identified manual spreadsheet bottlenecks that informed automated spatial measurement tooling.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Projects -->
-        <div>
-          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-[#E04F26] border-b border-neutral-300 pb-1">Engineering Projects</h3>
-          <div class="mt-2 space-y-2 text-xs text-neutral-800">
-            <div>
-              <span class="font-bold">Aerial Surface Segmentation &amp; Polygon Cleanup (Python, PyTorch, OpenCV, Shapely):</span>
-              <span> Pipeline converting raw pixel segmentation masks into simplified orthogonal vector polygons (3,840 px to 14 vertices) with canopy/shadow edge recovery.</span>
-            </div>
-            <div>
-              <span class="font-bold">Geospatial Property &amp; Spatial Query API (Python, FastAPI, PostgreSQL/PostGIS, Docker):</span>
-              <span> REST API validating GeoJSON polygon topology (ST_IsValid), computing area/perimeter metrics, and indexing parcels for fast spatial queries.</span>
-            </div>
-            <div>
-              <span class="font-bold">Aerial Object Detection &amp; Workflow POC (Python, Roboflow Inference, Supervision, FastAPI):</span>
-              <span> End-to-end detection workflow prototype pairing pretrained aerial vision models with confidence thresholding and structured JSON output.</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Education -->
-        <div>
-          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-[#E04F26] border-b border-neutral-300 pb-1">Education</h3>
-          <div class="mt-2 flex flex-wrap justify-between text-xs font-bold text-neutral-800">
-            <span>Master of Science (M.S.) in Computer Science — Adelphi University</span>
-            <span class="font-mono font-normal text-neutral-600">Garden City, NY</span>
-          </div>
-        </div>
+  <!-- Resume: native dialog on screen; the only thing printed (Cmd/Ctrl+P works from anywhere) -->
+  <dialog id="resume-modal" aria-labelledby="resume-modal-title"
+          class="m-auto max-h-[92vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-xl border border-[#C29B52] bg-[#F7F5F0] p-6 sm:p-10 text-[#111315] shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm">
+    <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-neutral-300 pb-4 font-mono text-xs">
+      <span id="resume-modal-title" class="font-semibold text-[#111315]">RESUME</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="/resume.pdf" download="Saikiran-Vennachad-Resume.pdf"
+           class="rounded bg-[#E04F26] px-3.5 py-1.5 font-semibold text-white hover:bg-[#c8431d] transition">Download PDF</a>
+        <button type="button" data-action="print"
+                class="rounded border border-neutral-400 px-3 py-1.5 text-neutral-800 hover:bg-neutral-200 transition">Print</button>
+        <button type="button" data-action="close-resume" autofocus
+                class="rounded border border-neutral-400 px-3 py-1.5 text-neutral-800 hover:bg-neutral-200 transition">Close <span aria-hidden="true">✕</span></button>
       </div>
     </div>
-  </div>
 
-  <!-- ===================================================================== -->
-  <!-- INTERACTIVE SCRIPTS (ZERO EXTERNAL RUNTIME DEPENDENCIES)              -->
-  <!-- ===================================================================== -->
-  <script>
-    // 1. Compact 84px Surveyor's Optical Reticle Bezel & Subtle Cursor Tracking
-    (function initReticleEmblem() {
-      const tickGroup = document.getElementById('mini-bezel-ticks');
-      const bezelSvg = document.getElementById('reticle-bezel-svg');
-      const housing = document.getElementById('reticle-housing');
-      const bearingReadout = document.getElementById('live-bearing-readout');
+    <div id="resume-print-sheet" class="space-y-5 text-[#111315]">
+      <div class="border-b-2 border-[#111315] pb-3 text-center">
+        <h2 class="text-2xl font-bold tracking-tight">Saikiran Goud Vennachad</h2>
+        <p class="mt-1 font-mono text-[11px] sm:text-xs text-neutral-700">
+          West Haven, CT (NYC Metro) • vennachadsaikiran@gmail.com • saikirangoudvennachad.github.io<br />
+          linkedin.com/in/saikiran-vennachad-768767219 • github.com/Saikirangoudvennachad
+        </p>
+      </div>
 
-      if (!tickGroup) return;
+      <section>
+        <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-[#E04F26] border-b border-neutral-300 pb-1">Summary</h3>
+        <p class="mt-2 text-xs leading-relaxed text-neutral-800">
+          Software &amp; backend engineer (M.S. Computer Science, Adelphi University) building Python/FastAPI services, PostgreSQL/PostGIS spatial data pipelines and applied computer-vision workflows for automated property and geospatial measurement.
+        </p>
+      </section>
 
-      for (let deg = 0; deg < 360; deg += 15) {
-        const rad = (deg - 90) * (Math.PI / 180);
-        const isCardinal = deg % 90 === 0;
-        const rOuter = 47;
-        const rInner = isCardinal ? 39 : 43;
-        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', 50 + rInner * Math.cos(rad));
-        line.setAttribute('y1', 50 + rInner * Math.sin(rad));
-        line.setAttribute('x2', 50 + rOuter * Math.cos(rad));
-        line.setAttribute('y2', 50 + rOuter * Math.sin(rad));
-        line.setAttribute('stroke', isCardinal ? '#E04F26' : '#E8E3D8');
-        line.setAttribute('stroke-opacity', isCardinal ? '0.95' : '0.45');
-        line.setAttribute('stroke-width', isCardinal ? '1.6' : '0.9');
-        tickGroup.appendChild(line);
-      }
+      <section>
+        <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-[#E04F26] border-b border-neutral-300 pb-1">Technical Skills</h3>
+        <div class="mt-2 space-y-1 text-xs text-neutral-800">
+          <p><strong>Backend &amp; APIs:</strong> Python (async), FastAPI, Pydantic v2, SQLAlchemy 2, REST, Pytest, Docker/Compose, GitHub Actions, Git</p>
+          <p><strong>Data &amp; Spatial:</strong> PostgreSQL, PostGIS (ST_MakeValid, ST_SimplifyPreserveTopology, geography area, GiST), GeoAlchemy2, Shapely, GeoJSON, PySpark, SQL</p>
+          <p><strong>Vision &amp; Applied AI:</strong> OpenCV, NumPy, PyTorch, Roboflow inference/supervision, scikit-learn, XGBoost</p>
+        </div>
+      </section>
 
-      window.addEventListener('mousemove', (e) => {
-        if (!housing || !bezelSvg) return;
-        const rect = housing.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const rawDeg = (Math.atan2(e.clientY - cy, e.clientX - cx) * (180 / Math.PI) + 450) % 360;
-        bezelSvg.style.transform = `rotate(${(rawDeg * 0.25).toFixed(1)}deg)`;
-        if (bearingReadout) {
-          bearingReadout.textContent = `AZM ${String(Math.round(rawDeg)).padStart(3, '0')}° • CURSOR SYNC`;
-        }
-      }, { passive: true });
-    })();
+      <section>
+        <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-[#E04F26] border-b border-neutral-300 pb-1">Experience</h3>
+        <div class="mt-2 space-y-3 text-xs text-neutral-800">
+          <div>
+            <div class="flex flex-wrap justify-between gap-x-3 font-bold">
+              <span>Software Engineer — Executive Landscaping Inc.</span>
+              <span class="font-mono font-normal text-neutral-600">Jun 2026 — Present • North Haven, CT</span>
+            </div>
+            <ul class="mt-1 list-disc pl-5 space-y-1">
+              <li>Build structured pre-bidding, property-measurement and proposal data workflows; identify manual spreadsheet and site-takeoff steps to automate.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flex flex-wrap justify-between gap-x-3 font-bold">
+              <span>Software / Computer Vision Engineer — PropertyMeasure.ai</span>
+              <span class="font-mono font-normal text-neutral-600">Jan 2025 — Present</span>
+            </div>
+            <ul class="mt-1 list-disc pl-5 space-y-1">
+              <li>Build Python workflows for aerial imagery processing, automated property feature extraction and polygon post-processing.</li>
+              <li>Implement vector simplification and edge-cleanup logic that converts raw segmentation masks into valid, low-vertex spatial polygons.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-    // 2. Project 01: Raw Pixel Mask vs. Simplified Polygon Toggle
-    function setPolygonMode(mode) {
-      const rawBtn = document.getElementById('toggle-raw-btn');
-      const cleanBtn = document.getElementById('toggle-clean-btn');
-      const rawLayer = document.getElementById('svg-raw-layer');
-      const cleanLayer = document.getElementById('svg-clean-layer');
-      const statusText = document.getElementById('poly-status-text');
-      const metricsText = document.getElementById('poly-metrics-text');
+      <section>
+        <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-[#E04F26] border-b border-neutral-300 pb-1">Projects</h3>
+        <div class="mt-2 space-y-2 text-xs text-neutral-800">
+          <p><span class="font-bold">Aerial Mask → Polygon Cleanup</span> <span class="text-neutral-600">(Python, OpenCV, Shapely)</span>: morphology, hierarchy-aware contours and topology-preserving RDP turn a 2,743-vertex noisy roof mask into a 13-vertex valid polygon at 0.9928 IoU in ~9 ms.</p>
+          <p><span class="font-bold">Geospatial Parcel API</span> <span class="text-neutral-600">(FastAPI, PostGIS, SQLAlchemy async, Docker)</span>: validates, repairs and simplifies GeoJSON parcels in one PostGIS round trip; geodesic area; GiST-indexed bbox search; 42 tests on real PostGIS in CI.</p>
+          <p><span class="font-bold">Aerial Object Detection Workflow</span> <span class="text-neutral-600">(Roboflow inference, supervision, Pydantic)</span>: decoupled tile pipeline with confidence gating, NMS and schema-validated JSON output; 46.8 ms CPU inference per 640² tile.</p>
+        </div>
+      </section>
 
-      if (mode === 'raw') {
-        rawBtn.className = 'rounded bg-[#E04F26] px-2.5 py-1 font-medium text-[#E8E3D8] transition';
-        cleanBtn.className = 'rounded px-2.5 py-1 text-[#9BA1AE] hover:text-[#E8E3D8] transition';
-        rawLayer.classList.remove('hidden');
-        cleanLayer.classList.add('hidden');
-        statusText.textContent = 'Raw Pixel Mask (Canopy Notch + Staircase)';
-        statusText.className = 'mt-0.5 font-semibold text-[#E04F26]';
-        metricsText.textContent = '3,840 staircase px • 142 KB GeoJSON';
-      } else {
-        cleanBtn.className = 'rounded bg-[#E04F26] px-2.5 py-1 font-medium text-[#E8E3D8] transition';
-        rawBtn.className = 'rounded px-2.5 py-1 text-[#9BA1AE] hover:text-[#E8E3D8] transition';
-        cleanLayer.classList.remove('hidden');
-        rawLayer.classList.add('hidden');
-        statusText.textContent = 'RDP Simplified + Orthogonal Snap';
-        statusText.className = 'mt-0.5 font-semibold text-emerald-400';
-        metricsText.textContent = '3,840 px → 14 vertices • 1.1 KB GeoJSON';
-      }
-    }
-
-    // 3. Project 02: Expandable Sample FastAPI Response JSON Drawer
-    function toggleApiSample() {
-      const block = document.getElementById('api-sample-block');
-      const label = document.getElementById('api-toggle-label');
-      const isHidden = block.classList.contains('hidden');
-      if (isHidden) {
-        block.classList.remove('hidden');
-        label.textContent = 'Hide FastAPI Response ▴';
-      } else {
-        block.classList.add('hidden');
-        label.textContent = 'Sample FastAPI Response ▾';
-      }
-    }
-
-    // 4. Project 03: Interactive Confidence-Threshold Gate Preview (0.30 to 0.85)
-    function updateConfidencePreview(val) {
-      const threshold = parseFloat(val);
-      document.getElementById('conf-value-display').textContent = threshold.toFixed(2);
-
-      // Detection 2 has confidence 0.68
-      const card2 = document.getElementById('det-card-2');
-      const status2 = document.getElementById('det-card-2-status');
-      if (0.68 >= threshold) {
-        card2.className = 'rounded border border-emerald-500/40 bg-[#16191E] p-2.5 transition';
-        status2.className = 'mt-1 text-[11px] text-emerald-400';
-        status2.textContent = 'ACCEPTED → JSON';
-      } else {
-        card2.className = 'rounded border border-[#2A303A] bg-[#16191E]/50 p-2.5 opacity-60 transition';
-        status2.className = 'mt-1 text-[11px] text-[#E04F26]';
-        status2.textContent = 'FILTERED OUT';
-      }
-
-      // Detection 3 has confidence 0.38
-      const card3 = document.getElementById('det-card-3');
-      const status3 = document.getElementById('det-card-3-status');
-      if (0.38 >= threshold) {
-        card3.className = 'rounded border border-emerald-500/40 bg-[#16191E] p-2.5 transition';
-        status3.className = 'mt-1 text-[11px] text-emerald-400';
-        status3.textContent = 'ACCEPTED → JSON';
-      } else {
-        card3.className = 'rounded border border-[#2A303A] bg-[#16191E]/50 p-2.5 opacity-60 transition';
-        status3.className = 'mt-1 text-[11px] text-[#E04F26]';
-        status3.textContent = 'FILTERED OUT';
-      }
-    }
-
-    // 5. Clipboard Copy & Printable Resume Modal Controls
-    function copyEmail() {
-      const ta = document.createElement('textarea');
-      ta.value = 'vennachadsaikiran@gmail.com';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-
-      const toast = document.getElementById('toast');
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2400);
-    }
-
-    function openResumeModal() {
-      const modal = document.getElementById('resume-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeResumeModal() {
-      const modal = document.getElementById('resume-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.getElementById('resume-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'resume-modal') closeResumeModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeResumeModal();
-    });
-  </script>
+      <section>
+        <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-[#E04F26] border-b border-neutral-300 pb-1">Education</h3>
+        <div class="mt-2 flex flex-wrap justify-between gap-x-3 text-xs font-bold text-neutral-800">
+          <span>M.S. in Computer Science — Adelphi University</span>
+          <span class="font-mono font-normal text-neutral-600">Garden City, NY</span>
+        </div>
+      </section>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -1,0 +1,12 @@
+{
+  "name": "saikirangoudvennachad.github.io",
+  "private": true,
+  "description": "Portfolio site. Static HTML served by GitHub Pages; Tailwind is compiled ahead of time into assets/site.css.",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/input.css -o assets/site.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i src/input.css -o assets/site.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

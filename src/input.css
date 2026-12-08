@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #0F1114;
+    color: #E8E3D8;
+    background-image:
+      linear-gradient(rgba(232, 227, 216, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232, 227, 216, 0.022) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  /* Lock page scroll while the resume dialog is open. */
+  html:has(dialog[open]) { overflow: hidden; }
+  :focus-visible { outline: 2px solid #C29B52; outline-offset: 2px; }
+}
+
+@layer components {
+  .reticle-emblem {
+    background: radial-gradient(circle at 35% 30%, #242932 0%, #13161B 76%);
+    box-shadow:
+      0 10px 24px rgba(0, 0, 0, 0.55),
+      inset 0 1px 1px rgba(255, 255, 255, 0.1),
+      0 0 0 1.5px #2A303A,
+      0 0 0 3px #C29B52,
+      0 0 0 4.5px #0F1114;
+  }
+
+  /* Polygon viewer: one data-mode attribute drives layers and button state. */
+  #poly-svg .layer-raw, #poly-svg .layer-clean { transition: opacity 150ms ease-out; }
+  #poly-svg[data-mode="raw"] .layer-clean { opacity: 0; }
+  #poly-svg[data-mode="clean"] .layer-raw { opacity: 0; }
+  #poly-svg[data-mode="overlay"] .layer-raw { opacity: 0.55; }
+  .poly-btn { color: #9BA1AE; }
+  .poly-btn:hover { color: #E8E3D8; }
+  .poly-btn[aria-pressed="true"] { background: #E04F26; color: #E8E3D8; font-weight: 500; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Printing from anywhere on the site produces the one-page resume. */
+@media print {
+  @page { size: letter; margin: 11mm 14mm; }
+  html, body { background: #fff !important; background-image: none !important; }
+  body > *:not(#resume-modal) { display: none !important; }
+  #resume-modal {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #111315 !important;
+  }
+  #resume-modal::backdrop { display: none; }
+  .no-print { display: none !important; }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saikirangoudvennachad.github.io/sitemap.xml
